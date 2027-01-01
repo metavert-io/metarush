@@ -44,10 +44,10 @@ jobs:
           if [ -z "$SUITES" ] || [[ " $SUITES " == *" $SUITE "* ]]; then echo "run=1" >> "$GITHUB_OUTPUT"; fi
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         if: steps.chosen.outputs.run
-      - uses: actions/setup-go@b7ad1dad31e06c5925ef5d2fc7ad053ef454303e # v7.0.0
+      - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
         if: steps.chosen.outputs.run
         with: { go-version: "1.27" }
-      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         if: steps.chosen.outputs.run
         with: { node-version: 22 }
       # Ubuntu's mirror is sometimes very slow (scripts/ci-apt.sh): the package files an earlier run kept.
@@ -95,7 +95,7 @@ jobs:
         run: scripts/coverage.sh --no-check || true
       - name: coverage to Codecov (Go)
         if: always() && steps.chosen.outputs.run && hashFiles('.coverage/go-e2e.cov') != ''
-        uses: codecov/codecov-action@303a32d7a59b442fa8d48b6a1cc6825c09c847a5 # v7.1.1
+        uses: codecov/codecov-action@84b928902c8a96b3233d9019a0c1384c2a593d32 # v7.2.0
         with:
           use_oidc: true
           files: .coverage/go-e2e.cov
@@ -105,7 +105,7 @@ jobs:
           fail_ci_if_error: false
       - name: coverage to Codecov (the dashboard's pages)
         if: always() && steps.chosen.outputs.run && hashFiles('.coverage/web-e2e.lcov') != ''
-        uses: codecov/codecov-action@303a32d7a59b442fa8d48b6a1cc6825c09c847a5 # v7.1.1
+        uses: codecov/codecov-action@84b928902c8a96b3233d9019a0c1384c2a593d32 # v7.2.0
         with:
           use_oidc: true
           files: .coverage/web-e2e.lcov
